@@ -1,0 +1,1260 @@
+-0
+
+
+
+app.js
+const activities = [
+  {
+    id: 1,
+    mode: "Bars",
+    title: "Breath-Based Freestyle",
+    summary: "Freestyle with conscious breath control as the foundation.",
+    steps: [
+      "Set a metronome or beat between 75 and 85 BPM.",
+      "Take 3 deep breaths before starting.",
+      "Freestyle for 16 bars while exhaling on the beat.",
+      "If breath breaks, reset and start again.",
+      "Gradually increase speed as control improves."
+    ],
+    why: "Most MCs rap from the throat. This trains diaphragm power, stamina, and control.",
+    log: "Track duration, tempo, breakthrough moments, and when the breath broke."
+  },
+  {
+    id: 2,
+    mode: "Bars",
+    title: "Meditative Writing",
+    summary: "Write immediately after meditation while the nervous system is calm.",
+    steps: [
+      "Complete 10 to 15 minutes of meditation.",
+      "Avoid your phone and outside conversation.",
+      "Open a notebook right away.",
+      "Write nonstop for 20 minutes.",
+      "Review later and circle the lines that land."
+    ],
+    why: "Meditation lowers the inner critic so raw, unfiltered bars can surface.",
+    log: "Note meditation time, writing time, best lines, and emotional shift."
+  },
+  {
+    id: 3,
+    mode: "Bars",
+    title: "Yoga Flow Cypher",
+    summary: "Trade bars while moving through yoga poses with a group.",
+    steps: [
+      "Gather 3 to 5 MCs in a circle.",
+      "Start in Mountain Pose.",
+      "Spit 4 bars while transitioning into a pose.",
+      "Hold while the next MC comes in.",
+      "Pass the mic if you lose balance or breath."
+    ],
+    why: "It mimics stage pressure by combining physical demand with vocal focus.",
+    log: "Track poses completed, bars traded, and moments you lost rhythm."
+  },
+  {
+    id: 4,
+    mode: "Bars",
+    title: "Lyric Analysis Meditation",
+    summary: "Study master MCs through breath, rhythm, and emotional listening.",
+    steps: [
+      "Choose a legendary track.",
+      "Listen once with no analysis.",
+      "Listen again for breath control.",
+      "Listen a third time for emotional arc.",
+      "Journal what you noticed."
+    ],
+    why: "You learn how great MCs breathe and carry message, not just what they say.",
+    log: "Capture the track, what you learned, and how it changed your writing."
+  },
+  {
+    id: 5,
+    mode: "Bars",
+    title: "Mantra Rap",
+    summary: "Turn affirmations into verses and hooks with rhyme and rhythm.",
+    steps: [
+      "Choose an affirmation.",
+      "Repeat it like a mantra for 2 minutes.",
+      "Write 8 bars that say the same thing with style.",
+      "Use the mantra as the hook.",
+      "Record it over a simple beat."
+    ],
+    why: "It blends self-programming with lyric craft so the message becomes personal medicine.",
+    log: "Save the mantra, bars written, and any mindset shift after performance."
+  },
+  {
+    id: 6,
+    mode: "Bars",
+    title: "Sensory Deprivation Writing",
+    summary: "Write in complete silence and darkness to hear your internal voice.",
+    steps: [
+      "Find a quiet dark room or use an eye mask and earplugs.",
+      "Set a timer for 25 minutes.",
+      "Use pen and paper only.",
+      "Write without external input.",
+      "Slowly reintroduce light and review what came up."
+    ],
+    why: "Silence removes stimulation and helps the bars come from a deeper place.",
+    log: "Note duration, surprises, and what emerged from the stillness."
+  },
+  {
+    id: 7,
+    mode: "Balance",
+    title: "MC Meditation",
+    summary: "A seated meditation designed for vocal artists and performers.",
+    steps: [
+      "Sit comfortably with a long spine.",
+      "Close your eyes or soften your gaze.",
+      "Focus on the throat and chest.",
+      "Notice the vibration of the breath.",
+      "Return to that sensation whenever thoughts arise."
+    ],
+    why: "It builds awareness of your voice as an instrument even in silence.",
+    log: "Record duration, technique, focus quality, and how your voice felt after."
+  },
+  {
+    id: 8,
+    mode: "Balance",
+    title: "Hip-Hop Flow Yoga",
+    summary: "A yoga sequence that opens the body for stronger performance.",
+    steps: [
+      "Begin with centering and intention setting.",
+      "Warm up the neck, shoulders, and hips.",
+      "Move through Sun Salutation A.",
+      "Work a warrior sequence and balance poses.",
+      "Close with hip openers, backbends, and savasana."
+    ],
+    why: "It opens the chest, throat, and hips so breath and delivery have more room.",
+    log: "Note the sequence, challenging poses, emotional release, and breath quality."
+  },
+  {
+    id: 9,
+    mode: "Balance",
+    title: "Box Breath Rap",
+    summary: "Use a 4-4-4-4 breath pattern while delivering short lines.",
+    steps: [
+      "Practice box breathing for 3 rounds without rapping.",
+      "Add a simple rhyme on the exhale.",
+      "Keep the inhale, hold, exhale, hold structure.",
+      "Increase complexity gradually.",
+      "Eventually freestyle while maintaining the pattern."
+    ],
+    why: "It creates economy of language and teaches powerful delivery on a controlled exhale.",
+    log: "Track completed rounds, lines delivered, and where rhythm slipped."
+  },
+  {
+    id: 10,
+    mode: "Balance",
+    title: "Walking Meditation Verse",
+    summary: "Compose while walking slowly and coordinating breath with steps.",
+    steps: [
+      "Choose a short walking path.",
+      "Walk heel to toe with a slow rhythm.",
+      "Inhale for 3 steps and exhale for 3.",
+      "Let a verse form without forcing it.",
+      "Stop after 10 minutes and write it down."
+    ],
+    why: "The rhythm of movement becomes the rhythm of the bars.",
+    log: "Note duration, setting, and the quality of the ideas that arrived."
+  },
+  {
+    id: 11,
+    mode: "Balance",
+    title: "Restorative Rap",
+    summary: "Rest in supported poses while listening to or creating spoken word.",
+    steps: [
+      "Set up blankets, bolsters, or blocks.",
+      "Get into a restorative pose.",
+      "Play a beat or spoken word track.",
+      "Let the body relax while the mind engages.",
+      "Transition out slowly and freewrite."
+    ],
+    why: "Relaxation lowers resistance and lets creativity come through without forcing.",
+    log: "Track the pose, the track, what emerged, and your relaxation level."
+  },
+  {
+    id: 12,
+    mode: "Balance",
+    title: "Breath of Fire Freestyle",
+    summary: "Use energizing breath work right before freestyling.",
+    steps: [
+      "Practice Breath of Fire for 30 to 60 seconds.",
+      "Immediately freestyle for 16 bars.",
+      "Notice energy and clarity.",
+      "Rest for 1 minute.",
+      "Repeat for 3 to 5 rounds."
+    ],
+    why: "It clears mental fog and boosts energy before creative output.",
+    log: "Write down breath duration, freestyle quality, energy level, and any dizziness."
+  },
+  {
+    id: 13,
+    mode: "Fusion",
+    title: "The Full Session",
+    summary: "A complete 90-minute Bars & Balance arc from grounding to expression.",
+    steps: [
+      "Open with intention setting and breath awareness.",
+      "Complete 30 minutes of Hip-Hop Flow Yoga.",
+      "Take 5 minutes to integrate in stillness.",
+      "Spend 30 minutes writing or freestyling.",
+      "Close with reflection, sharing, and gratitude."
+    ],
+    why: "It creates a full cycle from body to creativity to integration.",
+    log: "Track what you created, breakthroughs, and next intentions."
+  },
+  {
+    id: 14,
+    mode: "Fusion",
+    title: "The Daily 20",
+    summary: "A short practice for busy days when consistency matters most.",
+    steps: [
+      "Start with 5 minutes of box breathing or meditation.",
+      "Write or freestyle for 10 minutes.",
+      "Close with 5 minutes of gentle stretching or savasana."
+    ],
+    why: "Consistency beats intensity when building a real practice.",
+    log: "Mark whether you completed it, what you created, and how you felt after."
+  },
+  {
+    id: 15,
+    mode: "Fusion",
+    title: "Weekly Cypher Circle",
+    summary: "A community session that blends check-in, movement, writing, and sharing.",
+    steps: [
+      "Check in on weekly wins and challenges.",
+      "Move through a 20-minute group flow.",
+      "Spend 20 minutes in a writing lab.",
+      "Share and trade bars in the cypher.",
+      "Close with commitments for next week."
+    ],
+    why: "Community builds accountability, feedback, and momentum.",
+    log: "Track attendance, what you shared, feedback, and new connections."
+  }
+];
+
+const sampleWeek = [
+  { day: "Monday", title: "The Daily 20", detail: "Writing focus and consistency." },
+  { day: "Tuesday", title: "Hip-Hop Flow Yoga + Walking Meditation Verse", detail: "Movement opens ideas." },
+  { day: "Wednesday", title: "The Daily 20", detail: "Freestyle focus." },
+  { day: "Thursday", title: "Restorative Rap + Lyric Analysis Meditation", detail: "Recover and listen deeper." },
+  { day: "Friday", title: "Yoga Flow Cypher or Breath of Fire Freestyle", detail: "Group or solo activation." },
+  { day: "Saturday", title: "The Full Session", detail: "Full 90-minute immersion." },
+  { day: "Sunday", title: "Rest or Gentle Practice", detail: "Restore, reflect, reset." }
+];
+
+const storageKey = "bars-and-balance-logbook";
+
+const activityGrid = document.getElementById("activityGrid");
+const template = document.getElementById("activityCardTemplate");
+const filters = document.getElementById("filters");
+const searchInput = document.getElementById("searchInput");
+const activitySelect = document.getElementById("activitySelect");
+const practiceForm = document.getElementById("practiceForm");
+const entryList = document.getElementById("entryList");
+const scheduleGrid = document.getElementById("scheduleGrid");
+const exportJsonButton = document.getElementById("exportJson");
+const exportCsvButton = document.getElementById("exportCsv");
+
+let activeFilter = "all";
+
+function initialize() {
+  populateActivitySelect();
+  renderActivities();
+  renderSchedule();
+  renderEntries();
+  practiceForm.practiceDate.valueAsDate = new Date();
+}
+
+function populateActivitySelect() {
+  activitySelect.innerHTML = "";
+
+  activities.forEach((activity) => {
+    const option = document.createElement("option");
+    option.value = activity.title;
+    option.textContent = `${activity.id}. ${activity.title} (${activity.mode})`;
+    activitySelect.append(option);
+  });
+}
+
+function renderActivities() {
+  const query = searchInput.value.trim().toLowerCase();
+  const visibleActivities = activities.filter((activity) => {
+    const matchesFilter = activeFilter === "all" || activity.mode === activeFilter;
+    const searchable = [
+      activity.title,
+      activity.summary,
+      activity.mode,
+      activity.why,
+      activity.log,
+      activity.steps.join(" ")
+    ]
+      .join(" ")
+      .toLowerCase();
+
+    return matchesFilter && searchable.includes(query);
+  });
+
+  activityGrid.innerHTML = "";
+
+  if (visibleActivities.length === 0) {
+    const emptyState = document.createElement("div");
+    emptyState.className = "empty-state";
+    emptyState.textContent = "No activities match that filter yet. Try a different search or mode.";
+    activityGrid.append(emptyState);
+    return;
+  }
+
+  visibleActivities.forEach((activity) => {
+    const clone = template.content.cloneNode(true);
+    clone.querySelector(".activity-tag").textContent = activity.mode;
+    clone.querySelector(".activity-id").textContent = `Activity ${activity.id}`;
+    clone.querySelector(".activity-title").textContent = activity.title;
+    clone.querySelector(".activity-summary").textContent = activity.summary;
+    clone.querySelector(".activity-why").textContent = `Why it works: ${activity.why}`;
+    clone.querySelector(".activity-log").textContent = `Log it: ${activity.log}`;
+
+    const stepsList = clone.querySelector(".activity-steps");
+    activity.steps.forEach((step) => {
+      const item = document.createElement("li");
+      item.textContent = step;
+      stepsList.append(item);
+    });
+
+    activityGrid.append(clone);
+  });
+}
+
+function renderSchedule() {
+  sampleWeek.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "schedule-card";
+    card.innerHTML = `
+      <span class="schedule-day">${item.day}</span>
+      <h4>${item.title}</h4>
+      <p>${item.detail}</p>
+    `;
+    scheduleGrid.append(card);
+  });
+}
+
+function getEntries() {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey)) || [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveEntries(entries) {
+  localStorage.setItem(storageKey, JSON.stringify(entries));
+}
+
+function renderEntries() {
+  const entries = getEntries().slice().reverse();
+  entryList.innerHTML = "";
+
+  if (entries.length === 0) {
+    const emptyState = document.createElement("div");
+    emptyState.className = "empty-state";
+    emptyState.textContent = "Your saved sessions will show up here after the first log entry.";
+    entryList.append(emptyState);
+    return;
+  }
+
+  entries.slice(0, 6).forEach((entry) => {
+    const card = document.createElement("article");
+    card.className = "entry-card";
+    card.innerHTML = `
+      <div class="entry-card-top">
+        <small>${entry.practiceDate}</small>
+        <small>Energy ${entry.energyLevel}/10</small>
+      </div>
+      <h4>${entry.activityTitle}</h4>
+      <p><strong>${entry.participantName}</strong> · ${entry.session}</p>
+      <p>${entry.reflection}</p>
+    `;
+    entryList.append(card);
+  });
+}
+
+function downloadFile(content, fileName, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = fileName;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+filters.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-filter]");
+  if (!button) {
+    return;
+  }
+
+  activeFilter = button.dataset.filter;
+  [...filters.querySelectorAll(".filter-chip")].forEach((chip) => {
+    chip.classList.toggle("active", chip === button);
+  });
+  renderActivities();
+});
+
+searchInput.addEventListener("input", renderActivities);
+
+practiceForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const formData = new FormData(practiceForm);
+  const entry = Object.fromEntries(formData.entries());
+  const entries = getEntries();
+  entries.push(entry);
+  saveEntries(entries);
+  renderEntries();
+  practiceForm.reset();
+  practiceForm.practiceDate.valueAsDate = new Date();
+  practiceForm.energyLevel.value = 7;
+});
+
+exportJsonButton.addEventListener("click", () => {
+  const entries = getEntries();
+  downloadFile(JSON.stringify(entries, null, 2), "bars-and-balance-log.json", "application/json");
+});
+
+exportCsvButton.addEventListener("click", () => {
+  const entries = getEntries();
+  if (entries.length === 0) {
+    return;
+  }
+
+  const headers = Object.keys(entries[0]);
+  const rows = entries.map((entry) =>
+    headers
+      .map((header) => `"${String(entry[header] ?? "").replaceAll('"', '""')}"`)
+      .join(",")
+  );
+  const csv = [headers.join(","), ...rows].join("\n");
+  downloadFile(csv, "bars-and-balance-log.csv", "text/csv;charset=utf-8");
+});
+
+initialize();
+index.html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bars &amp; Balance</title>
+    <meta
+      name="description"
+      content="A hip-hop x yoga practice app for exploring activities, building consistency, and logging your Bars & Balance journey."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <nav class="topbar">
+          <div class="brand-lockup">
+            <span class="brand-mark">B&amp;B</span>
+            <div>
+              <p class="eyebrow">True He(ART) Academy</p>
+              <h1>Bars &amp; Balance</h1>
+            </div>
+          </div>
+          <div class="topbar-links">
+            <a href="#activities">Activities</a>
+            <a href="#log">Practice Log</a>
+            <a href="#media">Media</a>
+          </div>
+        </nav>
+
+        <section class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">Hip-hop x yoga fusion</p>
+            <h2>Your creative output is connected to your internal state.</h2>
+            <p class="hero-text">
+              Explore guided practices that train breath, body, focus, and bars.
+              Then log your work so the program becomes a living routine instead
+              of a static document.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#activities">Start a Session</a>
+              <a class="button button-secondary" href="#log">Log Practice</a>
+            </div>
+            <ul class="hero-stats">
+              <li><strong>15</strong><span>guided activities</span></li>
+              <li><strong>3</strong><span>practice modes</span></li>
+              <li><strong>1</strong><span>local journey tracker</span></li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <div class="poster-stack">
+              <img
+                src="Where_Lyricism_Meets_Yoga__version_1.png"
+                alt="Where Lyricism Meets Yoga poster"
+                class="poster poster-main"
+              />
+              <img
+                src="Sound_Is_A_Weapon__version_1.png"
+                alt="Sound is a weapon poster"
+                class="poster poster-accent"
+              />
+              <img
+                src="Join_the_Movement__version_1.png"
+                alt="Join the movement poster"
+                class="poster poster-chip"
+              />
+            </div>
+          </div>
+        </section>
+      </header>
+
+      <main>
+        <section class="philosophy panel">
+          <div>
+            <p class="section-label">Philosophy</p>
+            <h3>Bars are your weapon. Balance is your foundation.</h3>
+          </div>
+          <p>
+            This app turns the Bars &amp; Balance program into a practical
+            workspace. Use it to pick a practice that matches your energy, move
+            through the instructions, and track what changed in your craft.
+          </p>
+        </section>
+
+        <section class="panel" id="activities">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Activity Explorer</p>
+              <h3>Choose a lane, then drop into a session.</h3>
+            </div>
+            <p class="section-copy">
+              Filter by focus to find breath-based writing drills, grounding
+              mindfulness work, or full fusion sessions.
+            </p>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter-group" id="filters" aria-label="Activity filters">
+              <button class="filter-chip active" data-filter="all">All</button>
+              <button class="filter-chip" data-filter="Bars">Bars</button>
+              <button class="filter-chip" data-filter="Balance">Balance</button>
+              <button class="filter-chip" data-filter="Fusion">Fusion</button>
+            </div>
+            <label class="search-field">
+              <span>Search</span>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Breath, freestyle, yoga, meditation..."
+              />
+            </label>
+          </div>
+
+          <div class="activity-grid" id="activityGrid"></div>
+        </section>
+
+        <section class="split-layout">
+          <section class="panel" id="log">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">Practice Log</p>
+                <h3>Capture your work after every session.</h3>
+              </div>
+              <p class="section-copy">
+                Entries are stored in this browser with export options for
+                sharing or backup.
+              </p>
+            </div>
+
+            <form id="practiceForm" class="practice-form">
+              <label>
+                <span>Name</span>
+                <input type="text" name="participantName" placeholder="Your name" required />
+              </label>
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="name@example.com" required />
+              </label>
+              <label>
+                <span>Session / Week</span>
+                <input type="text" name="session" placeholder="Week 1, Session 3" required />
+              </label>
+              <label>
+                <span>Date</span>
+                <input type="date" name="practiceDate" required />
+              </label>
+              <label>
+                <span>Activity</span>
+                <select name="activityTitle" id="activitySelect" required></select>
+              </label>
+              <label>
+                <span>Bars written</span>
+                <input type="number" name="barsWritten" min="0" placeholder="16" />
+              </label>
+              <label>
+                <span>Yoga minutes</span>
+                <input type="number" name="yogaMinutes" min="0" placeholder="20" />
+              </label>
+              <label>
+                <span>Meditation minutes</span>
+                <input type="number" name="meditationMinutes" min="0" placeholder="10" />
+              </label>
+              <label>
+                <span>Energy level</span>
+                <input type="range" name="energyLevel" min="1" max="10" value="7" />
+              </label>
+              <label class="full-span">
+                <span>Reflection</span>
+                <textarea
+                  name="reflection"
+                  rows="4"
+                  placeholder="What shifted in your breath, writing, focus, or body today?"
+                  required
+                ></textarea>
+              </label>
+              <label class="full-span">
+                <span>Wins / breakthroughs</span>
+                <textarea
+                  name="wins"
+                  rows="3"
+                  placeholder="What landed, surprised you, or felt stronger than usual?"
+                ></textarea>
+              </label>
+              <label class="full-span">
+                <span>Next session goal</span>
+                <textarea
+                  name="nextGoal"
+                  rows="3"
+                  placeholder="What do you want to focus on next?"
+                ></textarea>
+              </label>
+
+              <div class="form-actions full-span">
+                <button type="submit" class="button button-primary">Save Entry</button>
+                <button type="button" class="button button-secondary" id="exportJson">
+                  Export JSON
+                </button>
+                <button type="button" class="button button-secondary" id="exportCsv">
+                  Export CSV
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <aside class="panel side-panel">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">Recent Entries</p>
+                <h3>Momentum looks better when you can see it.</h3>
+              </div>
+            </div>
+            <div id="entryList" class="entry-list"></div>
+          </aside>
+        </section>
+
+        <section class="panel schedule-panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Sample Week</p>
+              <h3>A rhythm you can actually keep.</h3>
+            </div>
+          </div>
+          <div class="schedule-grid" id="scheduleGrid"></div>
+        </section>
+
+        <section class="panel media-panel" id="media">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Media</p>
+              <h3>Visual cues for the movement.</h3>
+            </div>
+            <p class="section-copy">
+              Use the posters and short motion pieces as prompts before practice
+              or when sharing the program.
+            </p>
+          </div>
+
+          <div class="media-grid">
+            <figure class="media-card">
+              <video controls muted preload="metadata" playsinline>
+                <source src="Grounded_Body,_Sharp_Mind_version_1.mp4" type="video/mp4" />
+              </video>
+              <figcaption>Grounded body, sharp mind.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <video controls muted preload="metadata" playsinline>
+                <source src="Poetry_Requires_Presence__version_1.mp4" type="video/mp4" />
+              </video>
+              <figcaption>Poetry requires presence.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <video controls muted preload="metadata" playsinline>
+                <source src="Sound_Is_A_Weapon__version_1.mp4" type="video/mp4" />
+              </video>
+              <figcaption>Sound is a weapon. Use it wisely.</figcaption>
+            </figure>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="activityCardTemplate">
+      <article class="activity-card">
+        <div class="activity-card-top">
+          <span class="activity-tag"></span>
+          <span class="activity-id"></span>
+        </div>
+        <h4 class="activity-title"></h4>
+        <p class="activity-summary"></p>
+        <div class="activity-block">
+          <h5>How to do it</h5>
+          <ol class="activity-steps"></ol>
+        </div>
+        <div class="activity-meta">
+          <p class="activity-why"></p>
+          <p class="activity-log"></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+styles.css
+:root {
+  --bg: #120f0f;
+  --bg-alt: #1b1716;
+  --panel: rgba(252, 245, 232, 0.08);
+  --panel-strong: rgba(252, 245, 232, 0.12);
+  --line: rgba(252, 245, 232, 0.14);
+  --text: #f7f1e7;
+  --muted: #cbbfae;
+  --accent: #d76a3d;
+  --accent-2: #e1b74f;
+  --accent-3: #9ac0aa;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(215, 106, 61, 0.18), transparent 30%),
+    radial-gradient(circle at top right, rgba(154, 192, 170, 0.14), transparent 28%),
+    linear-gradient(180deg, #090808 0%, #151111 42%, #090808 100%);
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.page-shell {
+  width: min(1240px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+.hero,
+.panel {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--panel-strong), var(--panel));
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  border-radius: 28px;
+  overflow: hidden;
+  padding: 24px;
+}
+
+.topbar,
+.section-heading,
+.split-layout {
+  display: flex;
+  gap: 20px;
+}
+
+.topbar {
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #1a1210;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.eyebrow,
+.hero-kicker,
+.section-label {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent-2);
+  font-size: 0.75rem;
+}
+
+.brand-lockup h1,
+.hero-copy h2,
+.section-heading h3,
+.philosophy h3 {
+  margin: 0;
+  font-family: "Baskerville", "Palatino Linotype", serif;
+  font-weight: 700;
+}
+
+.brand-lockup h1 {
+  font-size: 1.35rem;
+}
+
+.topbar-links {
+  display: flex;
+  gap: 16px;
+  color: var(--muted);
+}
+
+.topbar-links a:hover,
+.topbar-links a:focus-visible {
+  color: var(--text);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.hero-copy h2 {
+  font-size: clamp(2.7rem, 6vw, 4.6rem);
+  line-height: 0.95;
+  margin-top: 10px;
+}
+
+.hero-text,
+.section-copy,
+.philosophy p,
+.activity-summary,
+.activity-meta p,
+.entry-card p,
+figcaption {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.hero-actions,
+.hero-stats,
+.toolbar,
+.filter-group,
+.form-actions,
+.schedule-grid,
+.media-grid {
+  display: flex;
+  gap: 14px;
+}
+
+.hero-actions,
+.hero-stats {
+  margin-top: 24px;
+}
+
+.button,
+.filter-chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.button:hover,
+.filter-chip:hover,
+.button:focus-visible,
+.filter-chip:focus-visible {
+  transform: translateY(-1px);
+}
+
+.button-primary,
+.filter-chip.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #1f1611;
+  font-weight: 700;
+}
+
+.button-secondary,
+.filter-chip {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+}
+
+.hero-stats {
+  flex-wrap: wrap;
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.hero-stats li {
+  list-style: none;
+  min-width: 124px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.hero-stats strong {
+  display: block;
+  font-size: 1.5rem;
+  color: var(--accent-2);
+}
+
+.poster-stack {
+  position: relative;
+  min-height: 430px;
+}
+
+.poster {
+  position: absolute;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.poster-main {
+  width: 74%;
+  top: 10px;
+  left: 0;
+  transform: rotate(-4deg);
+}
+
+.poster-accent {
+  width: 52%;
+  right: 0;
+  bottom: 20px;
+  transform: rotate(7deg);
+}
+
+.poster-chip {
+  width: 34%;
+  right: 18%;
+  top: 18px;
+  transform: rotate(8deg);
+}
+
+main {
+  margin-top: 24px;
+  display: grid;
+  gap: 24px;
+}
+
+.panel {
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.philosophy {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.section-heading {
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.section-heading h3,
+.philosophy h3 {
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+}
+
+.section-copy {
+  max-width: 470px;
+  margin: 0;
+}
+
+.toolbar {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.filter-group {
+  flex-wrap: wrap;
+}
+
+.search-field {
+  min-width: min(100%, 300px);
+}
+
+.search-field span,
+.practice-form label span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.search-field input,
+.practice-form input,
+.practice-form select,
+.practice-form textarea {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--text);
+  padding: 14px 16px;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.activity-card,
+.entry-card,
+.schedule-card,
+.media-card {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.activity-card {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.activity-card-top,
+.entry-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.activity-tag,
+.activity-id,
+.schedule-day {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+.activity-tag {
+  background: rgba(154, 192, 170, 0.15);
+  color: var(--accent-3);
+}
+
+.activity-id {
+  background: rgba(215, 106, 61, 0.14);
+  color: var(--accent-2);
+}
+
+.activity-title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.activity-block h5 {
+  margin: 0 0 8px;
+  color: var(--accent-2);
+}
+
+.activity-steps {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.activity-meta {
+  display: grid;
+  gap: 8px;
+}
+
+.split-layout {
+  align-items: start;
+}
+
+.split-layout > *:first-child {
+  flex: 1.15;
+}
+
+.split-layout > *:last-child {
+  flex: 0.85;
+}
+
+.practice-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.full-span {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  flex-wrap: wrap;
+}
+
+.entry-list {
+  display: grid;
+  gap: 14px;
+}
+
+.entry-card {
+  padding: 16px;
+}
+
+.entry-card h4,
+.schedule-card h4 {
+  margin: 10px 0 8px;
+}
+
+.entry-card small {
+  color: var(--accent-2);
+}
+
+.schedule-grid {
+  flex-wrap: wrap;
+}
+
+.schedule-card {
+  flex: 1 1 180px;
+  padding: 18px;
+}
+
+.schedule-day {
+  background: rgba(225, 183, 79, 0.12);
+  color: var(--accent-2);
+}
+
+.media-grid {
+  flex-wrap: wrap;
+}
+
+.media-card {
+  flex: 1 1 280px;
+  overflow: hidden;
+}
+
+.media-card video {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #000;
+}
+
+.media-card figcaption {
+  padding: 14px 16px 18px;
+}
+
+.empty-state {
+  padding: 24px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 20px;
+  color: var(--muted);
+}
+
+@media (max-width: 1024px) {
+  .hero-grid,
+  .activity-grid,
+  .philosophy,
+  .split-layout,
+  .section-heading {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .activity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .poster-stack {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 720px) {
+  .page-shell {
+    width: min(100% - 20px, 1240px);
+    padding-top: 10px;
+  }
+
+  .hero,
+  .panel {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .topbar,
+  .toolbar {
+    align-items: flex-start;
+  }
+
+  .topbar-links,
+  .hero-actions,
+  .hero-stats {
+    flex-wrap: wrap;
+  }
+
+  .activity-grid,
+  .practice-form {
+    grid-template-columns: 1fr;
+  }
+
+  .poster-stack {
+    min-height: 270px;
+  }
+}

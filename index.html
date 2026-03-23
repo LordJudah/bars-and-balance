@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bars &amp; Balance</title>
+    <meta
+      name="description"
+      content="A hip-hop x yoga practice app for exploring activities, building consistency, and logging your Bars & Balance journey."
+    />
+    <link rel="icon" href="logo.png" type="image/png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <nav class="topbar">
+          <div class="brand-lockup">
+            <span class="brand-mark">B&amp;B</span>
+            <div>
+              <p class="eyebrow">True He(ART) Academy</p>
+              <h1>Bars &amp; Balance</h1>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <div class="topbar-links">
+              <a href="#activities" data-scroll="activities">Activities</a>
+              <a href="#log" data-scroll="log">Practice Log</a>
+              <a href="#media" data-scroll="media">Media</a>
+            </div>
+            <div class="topbar-auth">
+              <div id="auth-logged-out">
+                <button class="button button-secondary" id="btn-signin">Sign In</button>
+                <button class="button button-primary" id="btn-signup">Sign Up Free</button>
+              </div>
+              <div id="auth-logged-in">
+                <span id="auth-email" class="auth-email"></span>
+                <button class="button button-secondary btn-sm" id="btn-manage">Manage Plan</button>
+                <button class="button button-secondary btn-sm" id="btn-logout">Sign Out</button>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <section class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">Hip-hop x yoga fusion</p>
+            <h2>Your creative output is connected to your internal state.</h2>
+            <p class="hero-text">
+              Explore guided practices that train breath, body, focus, and bars.
+              Then log your work so the program becomes a living routine instead
+              of a static document.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#activities" data-scroll="activities">Start a Session</a>
+              <a class="button button-secondary" href="#log" data-scroll="log">Log Practice</a>
+            </div>
+            <ul class="hero-stats">
+              <li><strong>15</strong><span>guided activities</span></li>
+              <li><strong>3</strong><span>practice modes</span></li>
+              <li><strong id="sessionCount">0</strong><span>sessions logged</span></li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <div class="poster-stack">
+              <img
+                src="Where_Lyricism_Meets_Yoga__version_1.png"
+                alt="Where Lyricism Meets Yoga poster"
+                class="poster poster-main"
+                onerror="this.src='logo.png'"
+              />
+              <img
+                src="Sound_Is_A_Weapon__version_1.png"
+                alt="Sound is a weapon poster"
+                class="poster poster-accent"
+                onerror="this.style.display='none'"
+              />
+              <img
+                src="Join_the_Movement__version_1.png"
+                alt="Join the movement poster"
+                class="poster poster-chip"
+                onerror="this.style.display='none'"
+              />
+            </div>
+          </div>
+        </section>
+      </header>
+
+      <main>
+        <section class="philosophy panel">
+          <div>
+            <p class="section-label">Philosophy</p>
+            <h3>Bars are your weapon. Balance is your foundation.</h3>
+          </div>
+          <p>
+            This app turns the Bars &amp; Balance program into a practical
+            workspace. Use it to pick a practice that matches your energy, move
+            through the instructions, and track what changed in your craft.
+          </p>
+        </section>
+
+        <section class="panel" id="activities">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Activity Explorer</p>
+              <h3>Choose a lane, then drop into a session.</h3>
+            </div>
+            <p class="section-copy">
+              Filter by focus to find breath-based writing drills, grounding
+              mindfulness work, or full fusion sessions.
+            </p>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter-group" id="filters" aria-label="Activity filters">
+              <button class="filter-chip active" data-filter="all">All</button>
+              <button class="filter-chip" data-filter="Bars">Bars</button>
+              <button class="filter-chip" data-filter="Balance">Balance</button>
+              <button class="filter-chip" data-filter="Fusion">Fusion</button>
+            </div>
+            <label class="search-field">
+              <span>Search</span>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Breath, freestyle, yoga, meditation..."
+              />
+            </label>
+          </div>
+
+          <div class="activity-grid" id="activityGrid"></div>
+        </section>
+
+        <section class="split-layout">
+          <section class="panel" id="log">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">Practice Log</p>
+                <h3>Capture your work after every session.</h3>
+              </div>
+              <p class="section-copy">
+                Entries are stored in this browser with export options for
+                sharing or backup.
+              </p>
+            </div>
+
+            <div id="log-gate" class="section-gate">
+              <div class="gate-inner">
+                <div class="gate-icon">📓</div>
+                <h4>Practice Log is for members</h4>
+                <p>Sign up for a free 7-day trial to start tracking your Bars &amp; Balance journey.</p>
+                <button class="button button-primary" onclick="showPaywall()">Start Free Trial</button>
+                <p class="gate-note">Already a member? <a href="#" onclick="event.preventDefault(); showModal('modal-login')">Sign in</a></p>
+              </div>
+            </div>
+
+            <form id="practiceForm" class="practice-form" style="display:none">
+              <label>
+                <span>Name</span>
+                <input type="text" name="participantName" placeholder="Your name" required />
+              </label>
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="name@example.com" required />
+              </label>
+              <label>
+                <span>Session / Week</span>
+                <input type="text" name="session" placeholder="Week 1, Session 3" required />
+              </label>
+              <label>
+                <span>Date</span>
+                <input type="date" name="practiceDate" required />
+              </label>
+              <label>
+                <span>Activity</span>
+                <select name="activityTitle" id="activitySelect" required></select>
+              </label>
+              <label>
+                <span>Bars written</span>
+                <input type="number" name="barsWritten" min="0" placeholder="16" />
+              </label>
+              <label>
+                <span>Yoga minutes</span>
+                <input type="number" name="yogaMinutes" min="0" placeholder="20" />
+              </label>
+              <label>
+                <span>Meditation minutes</span>
+                <input type="number" name="meditationMinutes" min="0" placeholder="10" />
+              </label>
+              <label>
+                <span>Energy level</span>
+                <input type="range" name="energyLevel" min="1" max="10" value="7" />
+              </label>
+              <label class="full-span">
+                <span>Reflection</span>
+                <textarea
+                  name="reflection"
+                  rows="4"
+                  placeholder="What shifted in your breath, writing, focus, or body today?"
+                  required
+                ></textarea>
+              </label>
+              <label class="full-span">
+                <span>Wins / breakthroughs</span>
+                <textarea
+                  name="wins"
+                  rows="3"
+                  placeholder="What landed, surprised you, or felt stronger than usual?"
+                ></textarea>
+              </label>
+              <label class="full-span">
+                <span>Next session goal</span>
+                <textarea
+                  name="nextGoal"
+                  rows="3"
+                  placeholder="What do you want to focus on next?"
+                ></textarea>
+              </label>
+
+              <div class="form-actions full-span">
+                <button type="submit" class="button button-primary">Save Entry</button>
+                <button type="button" class="button button-secondary" id="exportJson">
+                  Export JSON
+                </button>
+                <button type="button" class="button button-secondary" id="exportCsv">
+                  Export CSV
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <aside class="panel side-panel">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">Recent Entries</p>
+                <h3>Momentum looks better when you can see it.</h3>
+              </div>
+            </div>
+            <div id="entryList" class="entry-list"></div>
+          </aside>
+        </section>
+
+        <section class="panel schedule-panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Sample Week</p>
+              <h3>A rhythm you can actually keep.</h3>
+            </div>
+          </div>
+          <div class="schedule-grid" id="scheduleGrid"></div>
+        </section>
+
+        <section class="panel media-panel" id="media">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Media</p>
+              <h3>Visual cues for the movement.</h3>
+            </div>
+            <p class="section-copy">
+              Videos uploading soon — use the posters and short motion pieces as
+              prompts before practice or when sharing the program.
+            </p>
+          </div>
+
+          <div class="media-grid">
+            <figure class="media-card">
+              <div class="media-placeholder">
+                <span class="media-placeholder-icon">&#9654;</span>
+                <p>Uploading soon</p>
+              </div>
+              <figcaption>Grounded body, sharp mind.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <div class="media-placeholder">
+                <span class="media-placeholder-icon">&#9654;</span>
+                <p>Uploading soon</p>
+              </div>
+              <figcaption>Poetry requires presence.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <div class="media-placeholder">
+                <span class="media-placeholder-icon">&#9654;</span>
+                <p>Uploading soon</p>
+              </div>
+              <figcaption>Sound is a weapon. Use it wisely.</figcaption>
+            </figure>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-brand">Bars &amp; Balance &middot; True He(ART) Academy</p>
+        <p class="footer-copy">&copy; 2024 &middot; All practice data stays in your browser &middot; Export anytime</p>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- ─── Login Modal ────────────────────────────────────────────────────── -->
+    <div class="modal-overlay" id="modal-login" role="dialog" aria-modal="true" aria-label="Sign in">
+      <div class="modal-card">
+        <button class="modal-close" onclick="hideModals()" aria-label="Close">&times;</button>
+        <div class="modal-header">
+          <span class="brand-mark" style="width:44px;height:44px;font-size:0.9rem">B&amp;B</span>
+          <h2>Welcome back</h2>
+          <p>Sign in to your Bars &amp; Balance account</p>
+        </div>
+        <form id="form-login" class="modal-form" novalidate>
+          <label>
+            <span>Email</span>
+            <input type="email" id="login-email" placeholder="name@example.com" required autocomplete="email" />
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" id="login-password" placeholder="Your password" required autocomplete="current-password" />
+          </label>
+          <div class="modal-error" id="login-error"></div>
+          <button type="submit" class="button button-primary modal-submit">Sign In</button>
+          <button type="button" class="modal-text-btn" id="btn-forgot-password">Forgot password?</button>
+        </form>
+        <p class="modal-switch">Don't have an account? <a href="#" id="switch-to-signup">Sign up free</a></p>
+      </div>
+    </div>
+
+    <!-- ─── Signup Modal ───────────────────────────────────────────────────── -->
+    <div class="modal-overlay" id="modal-signup" role="dialog" aria-modal="true" aria-label="Create account">
+      <div class="modal-card">
+        <button class="modal-close" onclick="hideModals()" aria-label="Close">&times;</button>
+        <div class="modal-header">
+          <span class="brand-mark" style="width:44px;height:44px;font-size:0.9rem">B&amp;B</span>
+          <h2>Start free trial</h2>
+          <p>7 days free, then $3/month. Cancel any time.</p>
+        </div>
+        <form id="form-signup" class="modal-form" novalidate>
+          <label>
+            <span>Name</span>
+            <input type="text" id="signup-name" placeholder="Your name" required autocomplete="name" />
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" id="signup-email" placeholder="name@example.com" required autocomplete="email" />
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" id="signup-password" placeholder="Min. 6 characters" required autocomplete="new-password" minlength="6" />
+          </label>
+          <div class="modal-error" id="signup-error"></div>
+          <button type="submit" class="button button-primary modal-submit">Start Free Trial</button>
+        </form>
+        <p class="modal-switch">Already have an account? <a href="#" id="switch-to-login">Sign in</a></p>
+      </div>
+    </div>
+
+    <!-- ─── Paywall Modal ──────────────────────────────────────────────────── -->
+    <div class="modal-overlay" id="modal-paywall" role="dialog" aria-modal="true" aria-label="Subscribe">
+      <div class="modal-card">
+        <button class="modal-close" onclick="hideModals()" aria-label="Close">&times;</button>
+        <div class="modal-header">
+          <div class="paywall-emoji">🎙️&nbsp;🧘</div>
+          <h2>Unlock Bars &amp; Balance</h2>
+          <p>Access all 15 guided activities and your personal practice log.</p>
+        </div>
+        <ul class="paywall-features">
+          <li>All 15 guided activities (Bars, Balance &amp; Fusion)</li>
+          <li>Full practice log with JSON &amp; CSV export</li>
+          <li>7-day free trial — no card required during trial</li>
+          <li>$3/month after trial &middot; Cancel any time</li>
+        </ul>
+        <button class="button button-primary modal-submit" id="btn-start-trial">Start Free Trial</button>
+        <p class="modal-switch">Already subscribed? <a href="#" id="paywall-to-login">Sign in</a></p>
+      </div>
+    </div>
+
+    <template id="activityCardTemplate">
+      <article class="activity-card">
+        <div class="activity-card-top">
+          <span class="activity-tag"></span>
+          <span class="activity-id"></span>
+        </div>
+        <h4 class="activity-title"></h4>
+        <p class="activity-summary"></p>
+        <div class="activity-block">
+          <h5>How to do it</h5>
+          <ol class="activity-steps"></ol>
+        </div>
+        <div class="activity-meta">
+          <p class="activity-why"></p>
+          <p class="activity-log"></p>
+        </div>
+      </article>
+    </template>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">&#8593;</button>
+
+    <!-- Firebase SDKs (compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+    <!-- Firebase config injected by server -->
+    <script src="/firebase-init.js"></script>
+
+    <!-- Firebase client init -->
+    <script src="firebase-config.js"></script>
+
+    <!-- App modules (order matters) -->
+    <script src="js/paywall.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/stripe.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

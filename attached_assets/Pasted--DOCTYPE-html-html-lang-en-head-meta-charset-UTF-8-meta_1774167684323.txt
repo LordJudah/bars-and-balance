@@ -1,0 +1,284 @@
+!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bars &amp; Balance</title>
+    <meta
+      name="description"
+      content="A hip-hop x yoga practice app for exploring activities, building consistency, and logging your Bars & Balance journey."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <nav class="topbar">
+          <div class="brand-lockup">
+            <span class="brand-mark">B&amp;B</span>
+            <div>
+              <p class="eyebrow">True He(ART) Academy</p>
+              <h1>Bars &amp; Balance</h1>
+            </div>
+          </div>
+          <div class="topbar-links">
+            <a href="#activities">Activities</a>
+            <a href="#log">Practice Log</a>
+            <a href="#media">Media</a>
+          </div>
+        </nav>
+
+        <section class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">Hip-hop x yoga fusion</p>
+            <h2>Your creative output is connected to your internal state.</h2>
+            <p class="hero-text">
+              Explore guided practices that train breath, body, focus, and bars.
+              Then log your work so the program becomes a living routine instead
+              of a static document.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#activities">Start a Session</a>
+              <a class="button button-secondary" href="#log">Log Practice</a>
+            </div>
+            <ul class="hero-stats">
+              <li><strong>15</strong><span>guided activities</span></li>
+              <li><strong>3</strong><span>practice modes</span></li>
+              <li><strong>1</strong><span>local journey tracker</span></li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <div class="poster-stack">
+              <img
+                src="Where_Lyricism_Meets_Yoga__version_1.png"
+                alt="Where Lyricism Meets Yoga poster"
+                class="poster poster-main"
+              />
+              <img
+                src="Sound_Is_A_Weapon__version_1.png"
+                alt="Sound is a weapon poster"
+                class="poster poster-accent"
+              />
+              <img
+                src="Join_the_Movement__version_1.png"
+                alt="Join the movement poster"
+                class="poster poster-chip"
+              />
+            </div>
+          </div>
+        </section>
+      </header>
+
+      <main>
+        <section class="philosophy panel">
+          <div>
+            <p class="section-label">Philosophy</p>
+            <h3>Bars are your weapon. Balance is your foundation.</h3>
+          </div>
+          <p>
+            This app turns the Bars &amp; Balance program into a practical
+            workspace. Use it to pick a practice that matches your energy, move
+            through the instructions, and track what changed in your craft.
+          </p>
+        </section>
+
+        <section class="panel" id="activities">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Activity Explorer</p>
+              <h3>Choose a lane, then drop into a session.</h3>
+            </div>
+            <p class="section-copy">
+              Filter by focus to find breath-based writing drills, grounding
+              mindfulness work, or full fusion sessions.
+            </p>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter-group" id="filters" aria-label="Activity filters">
+              <button class="filter-chip active" data-filter="all">All</button>
+              <button class="filter-chip" data-filter="Bars">Bars</button>
+              <button class="filter-chip" data-filter="Balance">Balance</button>
+              <button class="filter-chip" data-filter="Fusion">Fusion</button>
+            </div>
+            <label class="search-field">
+              <span>Search</span>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Breath, freestyle, yoga, meditation..."
+              />
+            </label>
+          </div>
+
+          <div class="activity-grid" id="activityGrid"></div>
+        </section>
+
+        <section class="split-layout">
+          <section class="panel" id="log">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">Practice Log</p>
+                <h3>Capture your work after every session.</h3>
+              </div>
+              <p class="section-copy">
+                Entries are stored in this browser with export options for
+                sharing or backup.
+              </p>
+            </div>
+
+            <form id="practiceForm" class="practice-form">
+              <label>
+                <span>Name</span>
+                <input type="text" name="participantName" placeholder="Your name" required />
+              </label>
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="name@example.com" required />
+              </label>
+              <label>
+                <span>Session / Week</span>
+                <input type="text" name="session" placeholder="Week 1, Session 3" required />
+              </label>
+              <label>
+                <span>Date</span>
+                <input type="date" name="practiceDate" required />
+              </label>
+              <label>
+                <span>Activity</span>
+                <select name="activityTitle" id="activitySelect" required></select>
+              </label>
+              <label>
+                <span>Bars written</span>
+                <input type="number" name="barsWritten" min="0" placeholder="16" />
+              </label>
+              <label>
+                <span>Yoga minutes</span>
+                <input type="number" name="yogaMinutes" min="0" placeholder="20" />
+              </label>
+              <label>
+                <span>Meditation minutes</span>
+                <input type="number" name="meditationMinutes" min="0" placeholder="10" />
+              </label>
+              <label>
+                <span>Energy level</span>
+                <input type="range" name="energyLevel" min="1" max="10" value="7" />
+              </label>
+              <label class="full-span">
+                <span>Reflection</span>
+                <textarea
+                  name="reflection"
+                  rows="4"
+                  placeholder="What shifted in your breath, writing, focus, or body today?"
+                  required
+                ></textarea>
+              </label>
+              <label class="full-span">
+                <span>Wins / breakthroughs</span>
+                <textarea
+                  name="wins"
+                  rows="3"
+                  placeholder="What landed, surprised you, or felt stronger than usual?"
+                ></textarea>
+              </label>
+              <label class="full-span">
+                <span>Next session goal</span>
+                <textarea
+                  name="nextGoal"
+                  rows="3"
+                  placeholder="What do you want to focus on next?"
+                ></textarea>
+              </label>
+
+              <div class="form-actions full-span">
+                <button type="submit" class="button button-primary">Save Entry</button>
+                <button type="button" class="button button-secondary" id="exportJson">
+                  Export JSON
+                </button>
+                <button type="button" class="button button-secondary" id="exportCsv">
+                  Export CSV
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <aside class="panel side-panel">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">Recent Entries</p>
+                <h3>Momentum looks better when you can see it.</h3>
+              </div>
+            </div>
+            <div id="entryList" class="entry-list"></div>
+          </aside>
+        </section>
+
+        <section class="panel schedule-panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Sample Week</p>
+              <h3>A rhythm you can actually keep.</h3>
+            </div>
+          </div>
+          <div class="schedule-grid" id="scheduleGrid"></div>
+        </section>
+
+        <section class="panel media-panel" id="media">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Media</p>
+              <h3>Visual cues for the movement.</h3>
+            </div>
+            <p class="section-copy">
+              Use the posters and short motion pieces as prompts before practice
+              or when sharing the program.
+            </p>
+          </div>
+
+          <div class="media-grid">
+            <figure class="media-card">
+              <video controls muted preload="metadata" playsinline>
+                <source src="Grounded_Body,_Sharp_Mind_version_1.mp4" type="video/mp4" />
+              </video>
+              <figcaption>Grounded body, sharp mind.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <video controls muted preload="metadata" playsinline>
+                <source src="Poetry_Requires_Presence__version_1.mp4" type="video/mp4" />
+              </video>
+              <figcaption>Poetry requires presence.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <video controls muted preload="metadata" playsinline>
+                <source src="Sound_Is_A_Weapon__version_1.mp4" type="video/mp4" />
+              </video>
+              <figcaption>Sound is a weapon. Use it wisely.</figcaption>
+            </figure>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="activityCardTemplate">
+      <article class="activity-card">
+        <div class="activity-card-top">
+          <span class="activity-tag"></span>
+          <span class="activity-id"></span>
+        </div>
+        <h4 class="activity-title"></h4>
+        <p class="activity-summary"></p>
+        <div class="activity-block">
+          <h5>How to do it</h5>
+          <ol class="activity-steps"></ol>
+        </div>
+        <div class="activity-meta">
+          <p class="activity-why"></p>
+          <p class="activity-log"></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
