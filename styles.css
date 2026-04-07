@@ -982,3 +982,164 @@ body.modal-open {
     flex-wrap: wrap;
   }
 }
+
+/* ─── Daily Elevation ──────────────────────────────────────────────────────── */
+
+.elevation-panel {
+  /* Inherits .panel base styles */
+}
+
+.elevation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.elevation-card {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 22px;
+  display: grid;
+  gap: 14px;
+  transition: border-color 220ms ease, background 220ms ease;
+}
+
+.elevation-card:hover {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(252, 245, 232, 0.22);
+}
+
+.elevation-card--day {
+  border-left: 3px solid var(--accent);
+}
+
+.elevation-card--month {
+  border-left: 3px solid var(--accent-3);
+}
+
+.elevation-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.elevation-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.elevation-tag--day {
+  background: rgba(215, 106, 61, 0.15);
+  color: var(--accent);
+}
+
+.elevation-tag--month {
+  background: rgba(154, 192, 170, 0.15);
+  color: var(--accent-3);
+}
+
+.elevation-badge {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.elevation-abbrev {
+  margin: 0;
+  font-family: "Baskerville", "Palatino Linotype", serif;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  line-height: 1.1;
+  color: var(--text);
+  letter-spacing: 0.04em;
+}
+
+.elevation-expanded {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  font-style: italic;
+}
+
+/* Letter breakdown row */
+.elevation-letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.elevation-letter {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 36px;
+}
+
+.elevation-letter strong {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--accent-2);
+  line-height: 1;
+}
+
+.elevation-letter span {
+  font-size: 0.68rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.2;
+  max-width: 54px;
+  word-break: break-word;
+}
+
+/* Notification opt-in row */
+.notification-opt-in {
+  align-items: center;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.elevation-notif-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.notif-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  flex-shrink: 0;
+}
+
+.notif-dot.active {
+  background: var(--accent-3);
+  box-shadow: 0 0 6px rgba(154, 192, 170, 0.55);
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .elevation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .elevation-abbrev {
+    font-size: 1.35rem;
+  }
+}
