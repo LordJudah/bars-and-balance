@@ -24,6 +24,7 @@
           </div>
           <div class="topbar-right">
             <div class="topbar-links">
+              <a href="#daily-elevation" data-scroll="daily-elevation">Daily Elevation</a>
               <a href="#activities" data-scroll="activities">Activities</a>
               <a href="#log" data-scroll="log">Practice Log</a>
               <a href="#media" data-scroll="media">Media</a>
@@ -88,6 +89,50 @@
       </header>
 
       <main>
+        <!-- ─── Daily Elevation ─────────────────────────────────────────────── -->
+        <section class="panel elevation-panel" id="daily-elevation" aria-label="Daily Elevation">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Daily Elevation</p>
+              <h3>Set the tone. Rise with intention.</h3>
+            </div>
+            <p class="section-copy">
+              Every day and every month carries a message. Let the acronym anchor your mindset before you move.
+            </p>
+          </div>
+
+          <div class="elevation-grid">
+            <!-- Today's Day Acronym -->
+            <article class="elevation-card elevation-card--day">
+              <div class="elevation-card-top">
+                <span class="elevation-tag elevation-tag--day" id="elevation-day-label">Today</span>
+                <span class="elevation-badge">Day</span>
+              </div>
+              <h4 class="elevation-abbrev" id="elevation-daily-abbrev">Loading&hellip;</h4>
+              <p class="elevation-expanded" id="elevation-daily-expanded"></p>
+              <div class="elevation-letters" id="elevation-daily-letters" aria-hidden="true"></div>
+            </article>
+
+            <!-- This Month's Acronym -->
+            <article class="elevation-card elevation-card--month">
+              <div class="elevation-card-top">
+                <span class="elevation-tag elevation-tag--month" id="elevation-month-label">This Month</span>
+                <span class="elevation-badge">Month</span>
+              </div>
+              <h4 class="elevation-abbrev" id="elevation-monthly-abbrev">Loading&hellip;</h4>
+              <p class="elevation-expanded" id="elevation-monthly-expanded"></p>
+              <div class="elevation-letters" id="elevation-monthly-letters" aria-hidden="true"></div>
+            </article>
+          </div>
+
+          <!-- Notification opt-in -->
+          <div class="notification-opt-in" id="notification-opt-in" style="display:none" role="region" aria-label="Notification settings">
+            <button class="button button-secondary btn-sm" id="btn-enable-notifications">
+              &#128276; Enable Morning Affirmation Notifications
+            </button>
+          </div>
+        </section>
+
         <section class="philosophy panel">
           <div>
             <p class="section-label">Philosophy</p>
@@ -399,6 +444,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js"></script>
 
     <!-- Firebase config injected by server -->
     <script src="/firebase-init.js"></script>
@@ -411,5 +457,10 @@
     <script src="js/auth.js"></script>
     <script src="js/stripe.js"></script>
     <script src="app.js"></script>
+
+    <!-- Daily Elevation feature -->
+    <script src="js/acronyms.js"></script>
+    <script src="js/elevation.js"></script>
+    <script src="js/notifications.js"></script>
   </body>
 </html>
